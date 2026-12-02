@@ -1849,3 +1849,375 @@ button.frame:focus-visible .frame__img img {
 .opener {
   overflow-x: clip;
 }
+
+/* ======================================================= get in touch dialog */
+
+/* A short fill-in-the-blanks note, opened by the "Get in touch" button. It is
+   paper on a dark backdrop, with the openers' construction lines behind it,
+   and the blanks sit inside a serif sentence rather than in a form grid.
+   Built by contact.js. Display is only set on [open]: a closed dialog must not
+   be laid out (see the certificate viewer). */
+.hello {
+  --paper: var(--bone);
+  --text: var(--ink);
+  --dim: var(--mid);
+  --line: rgba(41, 41, 25, 0.16);
+  width: min(640px, calc(100vw - 2 * var(--gutter)));
+  max-width: none;
+  max-height: calc(100svh - 2 * var(--gutter));
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: var(--paper);
+  color: var(--text);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.hello[open] {
+  display: block;
+}
+
+.hello::backdrop {
+  background: rgba(0, 0, 0, 0.78);
+}
+
+/* The card fills the dialog, so a click on the dialog itself is the backdrop. */
+.hello__card {
+  position: relative;
+  padding: clamp(22px, 4vw, 40px);
+}
+
+.hello__art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  color: var(--line);
+  pointer-events: none;
+}
+
+.hello__card > :not(.hello__art) {
+  position: relative;
+}
+
+.hello__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.hello__kicker {
+  font-size: var(--fs-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.hello__btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 7px 15px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: var(--fs-label);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text);
+  background: none;
+  cursor: pointer;
+  transition:
+    background 0.25s var(--ease),
+    color 0.25s var(--ease),
+    border-color 0.25s var(--ease);
+}
+
+.hello__btn svg {
+  width: 10px;
+  height: 10px;
+}
+
+.hello__btn:hover {
+  background: var(--text);
+  border-color: transparent;
+  color: var(--paper);
+}
+
+.hello__title {
+  margin-top: clamp(18px, 3vw, 30px);
+  font-size: clamp(42px, 6.4vw, 76px);
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+}
+
+/* The sentence the blanks live in. */
+.hello__note {
+  margin-top: clamp(16px, 2.2vw, 24px);
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(21px, 2.5vw, 30px);
+  line-height: 1.3;
+  letter-spacing: -0.035em;
+}
+
+.hello__note--small {
+  font-size: clamp(18px, 1.9vw, 23px);
+}
+
+/* A blank: no box, just the rule it is written on. */
+.hello__field {
+  width: 7.5em;
+  max-width: 100%;
+  padding: 0 2px 1px;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 38%, transparent);
+  border-radius: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  background: none;
+  transition: border-color 0.25s var(--ease);
+}
+
+.hello__field--email {
+  width: 10em;
+}
+
+/* Where the browser can, each blank grows with what is typed in it. */
+@supports (field-sizing: content) {
+  .hello__field {
+    field-sizing: content;
+    width: auto;
+    min-width: 5ch;
+  }
+}
+
+.hello__field.hello__field--wide {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  field-sizing: fixed;
+}
+
+.hello__field::placeholder {
+  color: var(--dim);
+  opacity: 0.75;
+}
+
+.hello__field:focus {
+  outline: none;
+  border-bottom-color: currentColor;
+  box-shadow: inset 0 -1px 0 currentColor;
+}
+
+.hello__field[aria-invalid="true"] {
+  border-bottom: 1px dashed currentColor;
+}
+
+.hello__purpose {
+  margin-top: clamp(16px, 2.2vw, 24px);
+  padding: 0;
+  border: 0;
+}
+
+.hello__purpose .hello__note--legend {
+  margin-top: 0;
+  padding: 0;
+}
+
+.hello__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.hello__chip {
+  position: relative;
+}
+
+/* The radio stays in the page for the keyboard and screen readers; the pill
+   is what the eye sees. */
+.hello__chip input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.hello__chip span {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding-inline: 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: var(--fs-label);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dim);
+  transition:
+    color 0.25s var(--ease),
+    background 0.25s var(--ease),
+    border-color 0.25s var(--ease);
+}
+
+.hello__chip:hover span {
+  color: var(--text);
+}
+
+.hello__chip input:checked + span {
+  background: var(--text);
+  border-color: transparent;
+  color: var(--paper);
+}
+
+.hello__chip input:focus-visible + span {
+  outline: 1px solid currentColor;
+  outline-offset: 3px;
+}
+
+.hello__chip input[aria-invalid="true"] + span {
+  border-style: dashed;
+  border-color: var(--text);
+}
+
+.hello__hint {
+  min-height: 1.4em;
+  margin-top: 18px;
+  font-size: var(--fs-label);
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.hello__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 14px;
+}
+
+.hello__send {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  padding-inline: 22px;
+  border: 0;
+  border-radius: 999px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: var(--fs-body);
+  color: var(--paper);
+  background: var(--text);
+  cursor: pointer;
+  transition: transform 0.35s var(--ease-mask);
+}
+
+.hello__send svg {
+  width: 11px;
+  height: 11px;
+  transition: transform 0.35s var(--ease-mask);
+}
+
+.hello__send:hover {
+  transform: scale(1.04);
+}
+
+.hello__send:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.hello__send:disabled {
+  cursor: progress;
+  opacity: 0.65;
+  transform: none;
+}
+
+/* The trap for bots: in the form, but never shown to a person. */
+.hello__honey {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.hello__alt {
+  font-size: var(--fs-label);
+  letter-spacing: 0.04em;
+  line-height: 1.6;
+  color: var(--dim);
+}
+
+.hello__fallback {
+  margin-top: 6px;
+}
+
+.hello__link,
+.hello__addr {
+  color: var(--text);
+}
+
+.hello__link {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 1px;
+}
+
+.hello__form[hidden],
+.hello__done[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The card fills upward like the hero frame filling with paper, then its
+     lines rise in one after another. */
+  .hello[open] {
+    animation: hello-in 0.75s var(--ease-mask);
+  }
+
+  .hello[open]::backdrop {
+    animation: hello-fade 0.4s var(--ease);
+  }
+
+  .hello[open] .hello__top,
+  .hello[open] .hello__form > *,
+  .hello__done:not([hidden]) > * {
+    animation: hello-rise 0.8s var(--ease-mask) backwards;
+    animation-delay: calc(var(--i, 0) * 70ms + 200ms);
+  }
+
+  @keyframes hello-in {
+    from {
+      clip-path: inset(100% 0 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  @keyframes hello-fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes hello-rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+}

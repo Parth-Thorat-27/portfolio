@@ -25,7 +25,7 @@ the page is complete without it.
 
 ## After changing a stylesheet or script
 
-The pages link their CSS and JS with a version on the end (`sections.css?v=7`). GitHub
+The pages link their CSS and JS with a version on the end (`sections.css?v=9`). GitHub
 Pages lets browsers keep those files for ten minutes and browsers often keep them far
 longer, so a visitor can get the new HTML with the old stylesheet — the page then shows new
 sections with no styling at all. Bump the number in both HTML files whenever a CSS or JS
@@ -42,6 +42,7 @@ assets/css/fonts.css       the three @font-face rules
 assets/js/portfolio.js     shared: momentum scroll, parallax, reveals, iris, cursor, marquee
 assets/js/work.js          work page: stacking plates, skills orbit, GitHub sync
 assets/js/hobbies.js       off the clock: viewfinder, contact sheet, viewer, teentaal, rally
+assets/js/contact.js       both pages: the Get in touch dialog
 assets/photos/             the photographs, and photos.js — the list the gallery is built from
 assets/fonts/              NeueMontreal, HWCigars, ImperialScript
 reference/editions/        static mirror of the Shopify page, for comparison
@@ -128,6 +129,37 @@ The copy button uses `navigator.clipboard`, confirms on the button itself and th
 `aria-live` region, and reverts after two seconds. Clipboard writes need a secure context —
 where there isn't one the button removes itself rather than fail silently, and a rejected
 write says so instead of claiming success.
+
+## The Get in touch dialog
+
+The "Get in touch" button in the top bar opens a short note with three blanks written into
+a serif sentence — *Hi Parth — I'm ___, and the best place to reach me is ___* — then a
+choice of four reasons as pills (a role, a project, a photo shoot, just saying hi) and an
+optional line. Each blank that is missing gets its own one-line nudge, in order.
+
+The site has no server of its own, so **Send it** posts the note to
+[FormSubmit](https://formsubmit.co), a free form-to-email service that needs no account or
+API key, and it arrives in Parth's inbox as an email titled *Portfolio · A project, from
+Riya Shah*, with Reply set to the visitor's address. The visitor's name, email and note
+pass through that service; nothing else is collected and nothing is stored here. A hidden
+field catches bots: a note that arrives with it filled is thanked and dropped.
+
+**One-time activation.** FormSubmit holds the first note sent to a new address and emails
+that address an *Activate Form* link. Until it is clicked, every note is held, not lost;
+after it, the held notes and every later one are delivered. The dialog treats FormSubmit's
+"needs activation" answer as sent, because it is.
+
+If the service cannot be reached, the dialog keeps everything the visitor wrote, says the
+send did not go through, and offers the same note as a ready-written email in their own
+mail app.
+
+[contact.js](assets/js/contact.js) builds the dialog once for both pages, so its markup is
+not duplicated. It follows the certificate viewer's contract: a native `<dialog>`, display
+set only on `[open]`, and `data-modal-open` on `<html>` so the page cannot scroll behind it.
+Without the script, the button is still the plain `mailto:` link it always was.
+
+After activation FormSubmit also offers a random alias that can replace the address in
+`ENDPOINT` at the top of contact.js, to keep the address out of the page source.
 
 ## The certifications section
 
@@ -225,6 +257,7 @@ node tools/shots.mjs http://127.0.0.1:8123/hobbies.html
 node tools/motion.mjs           # asserts the scroll behaviour, including reduced motion
 node tools/certs.mjs            # asserts the certificate viewer
 node tools/offclock.mjs         # asserts the gallery, the viewer, teentaal, the rally and the iris
+node tools/contact.mjs          # asserts the Get in touch dialog on both pages
 ```
 
 `shots.mjs` fails loudly on console errors, 4xx responses and horizontal overflow — last
@@ -235,7 +268,15 @@ that the hero stays pinned while its frame opens to the full screen, and that re
 motion turns all of it off — last run 18/18. `offclock.mjs` checks that the contact sheet
 matches the manifest, that a photograph never runs under its caption, that the viewer
 pages and releases the scroll lock, that teentaal advances and stops, and that the switch
-closes the iris, lands on the other page and opens it again — last run 18/18. `certs.mjs` checks
+closes the iris, lands on the other page and opens it again — last run 18/18.
+`contact.mjs` checks that the closed dialog takes no space, that the button opens it
+instead of leaving the page, that each missing blank is caught in turn and nothing is
+sent until all are filled, that a complete note is posted once to FormSubmit with the
+right fields, that a note held for activation counts as sent, that a failed send keeps
+the note and offers the mail app instead, that the bot trap sends nothing, that Esc,
+the Close button and the backdrop all close it and release the page, that it fits a
+phone, and that reduced motion opens it without animating — last run 28/28. It never
+sends a real email: requests to formsubmit.co are intercepted and answered in the test. `certs.mjs` checks
 that no scan is fetched on load, that the count matches the cards, that every
 path resolves, that each name opens its own image, that the page cannot scroll
 behind the viewer, and that the button, the backdrop and Esc all close it and

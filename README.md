@@ -87,7 +87,7 @@ series turn into filter buttons above it.
 | III | Experience | the MDIAS internship |
 | IV | Skills | Python & SQL at the centre of an orbit; the seven stack groups beside it |
 | V | Education | RAIT / P.E. Society / D.A.V.; then extracurriculars — the events covered as a marquee, Student Union Council (Media Head), Photo Circle RAIT (Chief Coordinator) |
-| VI | Certifications | all twelve; the ten with a scan open it |
+| VI | Certifications | all twelve, each name opening its scan |
 | — | Intermission | the door to the other page |
 | VII | Contact | email as the primary call to action, résumé PDF, GitHub, LinkedIn |
 
@@ -254,20 +254,16 @@ on localhost or https.
 
 Things that need your attention:
 
-1. **Two certifications have no scan.** Azure AI Cloud Developer Associate (AI-200) and
-   Azure AI Apps and Agents Developer Associate (AI-103) are on the résumé but not in
-   `assets/certificates/`, so their cards are plain headings. Add the scans and wrap each
-   name in a `.cert__open` button like its neighbours.
-2. **The fonts are licensed.** Neue Montreal (Pangram Pangram) and HW Cigars are
+1. **The fonts are licensed.** Neue Montreal (Pangram Pangram) and HW Cigars are
    commercial faces taken from Shopify's site; Imperial Script is a free Google font.
    For a public deploy, buy licences or swap the first two in
    [assets/css/fonts.css](assets/css/fonts.css) — nothing else references them by name.
 
-3. **The photographs have no titles yet.** Files with camera or app names get a blank
+2. **The photographs have no titles yet.** Files with camera or app names get a blank
    title. Fill in `title`, `place` and `alt` in
    [assets/photos/photos.js](assets/photos/photos.js), and re-export anything the tool
    reports as over 1.5 MB.
-4. **The script face is now the full Latin set.** The file lifted from Shopify held capitals
+3. **The script face is now the full Latin set.** The file lifted from Shopify held capitals
    only, so every lowercase swash — the *e* in Ramesh — was silently falling back to
    whatever each device calls `cursive`. `ImperialScript-Latin.woff2` is the complete face
    from Google Fonts (OFL) and is loaded first.

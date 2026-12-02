@@ -875,9 +875,9 @@
             </div>
 
             <!-- Each name opens its own certificate. The image path lives on the
-                 button; nothing is fetched until someone actually clicks. The two
-                 newest have no scan in assets/certificates/ yet, so they are plain
-                 headings: add the scan, then wrap the name in a .cert__open button. -->
+                 button; nothing is fetched until someone actually clicks. A card
+                 whose scan is not in assets/certificates/ yet stays a plain
+                 heading: add the scan, then wrap the name in a .cert__open button. -->
             <div class="certs" data-reveal-stagger>
               <article class="cert" data-issuer="SAP">
                 <p class="cert__issuer">SAP</p>
@@ -890,12 +890,20 @@
               </article>
               <article class="cert" data-issuer="Microsoft">
                 <p class="cert__issuer">Microsoft</p>
-                <h4 class="cert__name">Microsoft Certified: Azure AI Cloud Developer Associate</h4>
+                <h4 class="cert__name">
+                  <button class="cert__open" type="button" data-cert="assets/certificates/microsoft-azure-ai-cloud-developer-associate.png">
+                    <span>Microsoft Certified: Azure AI Cloud Developer Associate</span>
+                  </button>
+                </h4>
                 <p class="cert__note">Associate · AI-200</p>
               </article>
               <article class="cert" data-issuer="Microsoft">
                 <p class="cert__issuer">Microsoft</p>
-                <h4 class="cert__name">Microsoft Certified: Azure AI Apps and Agents Developer Associate</h4>
+                <h4 class="cert__name">
+                  <button class="cert__open" type="button" data-cert="assets/certificates/microsoft-azure-ai-apps-and-agents-developer-associate.png">
+                    <span>Microsoft Certified: Azure AI Apps and Agents Developer Associate</span>
+                  </button>
+                </h4>
                 <p class="cert__note">Associate · AI-103</p>
               </article>
               <article class="cert" data-issuer="Microsoft">

@@ -8,9 +8,10 @@
 /* --------------------------------------------------------------- tokens */
 
 :root {
-  /* Sampled from the rendered Editions page, not eyeballed. */
+  /* Sampled from the rendered Editions page, not eyeballed, except bone:
+     Parth chose a brighter ivory (#fffff0) over the sampled #f7f7ee. */
   --black: #000000;
-  --bone: #f7f7ee;
+  --bone: #fffff0;
   --sage: #dcdcd0;
   --ink: #292919;
   --muted: #909083;
@@ -172,7 +173,7 @@ svg {
   --paper: var(--black);
   --text: var(--bone);
   --dim: var(--muted); /* 6.5:1 on black */
-  --line: rgba(247, 247, 238, 0.14);
+  --line: rgba(255, 255, 240, 0.14);
   background: var(--paper);
   color: var(--text);
 }
@@ -236,7 +237,7 @@ svg {
 }
 
 .topbar[data-theme='light']::before {
-  background: linear-gradient(to bottom, rgba(247, 247, 238, 0.75), transparent);
+  background: linear-gradient(to bottom, rgba(255, 255, 240, 0.75), transparent);
 }
 
 .topbar__inner {
@@ -483,7 +484,7 @@ svg {
 }
 
 .mrail[data-theme='light'] {
-  background: rgba(247, 247, 238, 0.78);
+  background: rgba(255, 255, 240, 0.78);
   color: var(--ink);
 }
 
@@ -1106,7 +1107,7 @@ svg {
   gap: 7px;
   min-height: 44px;
   padding: 7px 15px;
-  border: 1px solid rgba(247, 247, 238, 0.28);
+  border: 1px solid rgba(255, 255, 240, 0.28);
   border-radius: 999px;
   font-family: inherit;
   font-weight: 700;
@@ -1286,11 +1287,11 @@ svg {
 
 @keyframes pulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(247, 247, 238, 0.5);
+    box-shadow: 0 0 0 0 rgba(255, 255, 240, 0.5);
   }
   70%,
   100% {
-    box-shadow: 0 0 0 9px rgba(247, 247, 238, 0);
+    box-shadow: 0 0 0 9px rgba(255, 255, 240, 0);
   }
 }
 

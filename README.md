@@ -25,7 +25,7 @@ the page is complete without it.
 
 ## After changing a stylesheet or script
 
-The pages link their CSS and JS with a version on the end (`sections.css?v=9`). GitHub
+The pages link their CSS and JS with a version on the end (`sections.css?v=10`). GitHub
 Pages lets browsers keep those files for ten minutes and browsers often keep them far
 longer, so a visitor can get the new HTML with the old stylesheet — the page then shows new
 sections with no styling at all. Bump the number in both HTML files whenever a CSS or JS
@@ -192,10 +192,11 @@ mapping from card to scan is readable in the markup rather than a lookup.
 ## Design notes
 
 Palette and type scale were measured off the live Editions page rather than eyeballed
-(`node tools/tokens.mjs` re-runs the extraction):
+(`node tools/tokens.mjs` re-runs the extraction). The one deliberate change is bone:
+the sampled `#F7F7EE` was swapped for a brighter ivory, `#FFFFF0`.
 
 ```
-black #000000   bone #F7F7EE   sage #DCDCD0
+black #000000   bone #FFFFF0   sage #DCDCD0
 ink   #292919   muted #909083  mid  #5C5C4E
 
 display  13.45vw / 0.90 / -0.03em   NeueMontreal 700
